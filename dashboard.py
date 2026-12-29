@@ -1,4 +1,3 @@
-
 import os
 import requests
 import pandas as pd
@@ -18,6 +17,10 @@ st.set_page_config(
 BASE_URL = os.getenv(
     "API_URL", "http://127.0.0.1:8000"
 ).rstrip("/")
+
+DJANGO_URL = os.getenv(
+    "DJANGO_URL", "http://127.0.0.1:8001/admin/"
+)
 
 # --------------------------------------------------
 # CUSTOM STYLING
@@ -170,6 +173,8 @@ with st.sidebar:
     - Python & FastAPI
     - Scikit-learn
     - PyTorch
+    - TensorFlow / Keras
+    - Django & SQLite
     - LangChain
     - ChromaDB
     - Sentence Transformers
@@ -177,6 +182,16 @@ with st.sidebar:
     - Streamlit
     """)
 
+    st.divider()
+
+    st.subheader("Research Management")
+    st.write("Manage biomedical research paper metadata.")
+    st.link_button(
+        "Open Django Research Portal",
+        DJANGO_URL,
+        use_container_width=True
+    )
+    st.caption("Powered by Django ORM and SQLite")
     st.divider()
 
     st.subheader("About the platform")
@@ -217,16 +232,17 @@ st.markdown("""
 
 c1, c2, c3, c4 = st.columns(4)
 
-c1.metric("ML Models", "3")
+c1.metric("Configured ML Models", "4")
 c2.metric("Dataset Samples", "569")
 c3.metric("Input Features", "30")
 c4.metric("Language Model", "Qwen 2.5")
 
 st.divider()
 
-research, ml, architecture = st.tabs([
+research, ml, management, architecture = st.tabs([
     "📚 Research Assistant",
     "🧠 Model Laboratory",
+    "🗂️ Research Management",
     "⚙️ Architecture"
 ])
 
@@ -639,6 +655,27 @@ with ml:
 # SYSTEM ARCHITECTURE
 # --------------------------------------------------
 
+with management:
+    st.header("Biomedical Research Management")
+    st.write(
+        "Use the Django administration portal to create, view, "
+        "edit, delete, search and filter research paper metadata."
+    )
+    st.link_button(
+        "Launch Django Research Portal",
+        DJANGO_URL,
+        use_container_width=True
+    )
+    st.info(
+        "The Django server must be running on port 8001 "
+        "for the default local URL. Administrator login is required."
+    )
+    st.caption(
+        "Research metadata is stored in SQLite independently of "
+        "the ChromaDB RAG index. Adding a record does not index a PDF."
+    )
+
+
 with architecture:
 
     st.header("System Architecture")
@@ -672,9 +709,16 @@ with architecture:
         PRE [label="Data Preprocessing"];
         SK [label="Scikit-learn Models"];
         PT [label="PyTorch MLP"];
+        TF [label="TensorFlow / Keras MLP"];
+        DJ [label="Django Admin Portal"];
+        ORM [label="Django ORM / ResearchPaper"];
+        SQL [label="SQLite Metadata Database"];
         MET [label="Metrics + Predictions"];
 
         UI -> API;
+        UI -> DJ [label="Navigation link", style=dashed];
+        DJ -> ORM;
+        ORM -> SQL;
 
         API -> PDF;
         PDF -> LC;
@@ -687,11 +731,15 @@ with architecture:
         DATA -> PRE;
         PRE -> SK;
         PRE -> PT;
+        PRE -> TF;
         SK -> MET;
         PT -> MET;
+        TF -> MET;
         MET -> API;
     }
     """)
+
+    st.caption("Django metadata storage is separate from the RAG index. TensorFlow predictions use saved model artifacts.")
 
     st.subheader("REST API endpoints")
 
@@ -715,3 +763,4 @@ st.caption(
     "BioMedAI | Intelligent Biomedical Research & "
     "Machine Learning Platform | Educational Prototype"
 )
+
