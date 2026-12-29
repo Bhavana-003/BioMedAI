@@ -275,3 +275,23 @@ National Institute of Technology Andhra Pradesh
 BioMedAI is intended exclusively for educational
 and research demonstration purposes. It must not
 be used for medical diagnosis or treatment decisions.
+
+## Application Screenshots
+
+### Main Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Biomedical Research Assistant
+![Research Assistant](screenshots/research-assistant.png)
+
+### Machine Learning Model Evaluation
+![Model Evaluation](screenshots/model-evaluation.png)
+
+### Classification Input Interface
+![Input Features](screenshots/prediction-input.png)
+
+### Model Prediction Results
+![Prediction Results](screenshots/prediction.png)
+
+### System Architecture
+![Architecture](screenshots/architecture.png)
